@@ -27,7 +27,7 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 - [x] 1. Forgot password and reset password pages (table `password_reset_tokens` exists; mail goes to the log)
 - [x] 2. Profile page: edit name, email and password
 - [x] 3. Address book: list, add, edit, delete, set one default
-- [x] 4. `UserService::getDefaultAddress()` (Orders team and Shipping team need this) + feature tests for login, register and addresses
+- [x] 4. `UserService::getDefaultAddress()` (Orders team and Shipping team need this) + feature tests for authentication, profile, password reset, addresses and the service
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Email verification
@@ -39,6 +39,8 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 | `find` | `int $id` | `?User` | Done |
 | `currentUser` | — | `?User` | Done |
 | `getDefaultAddress` | `int $userId` | `?Address` | **Done** |
+
+`getDefaultAddress` returns the user's marked default address, or their most recently added address if none is marked. It returns `null` if the user has no addresses or does not exist.
 
 ## Events
 - Fires: none
@@ -52,6 +54,11 @@ None.
 | --- | --- | --- |
 | `users` (core) | id, name, email, password, role | `database/migrations/0001_01_01_000000_create_users_table.php` |
 | `addresses` | user_id, recipient, phone, street, barangay, city, province, region, postal_code, is_default | `database/migrations/2026_01_02_000100_create_addresses_table.php` |
+
+## Address-book behavior
+- The first saved address becomes the default automatically.
+- Setting another address as default unsets the previous default in a transaction.
+- A default address cannot be deleted until another address is selected as default.
 
 ## Routes
 | Method | URI | Controller@action | Middleware |
