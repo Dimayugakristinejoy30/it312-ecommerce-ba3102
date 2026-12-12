@@ -60,7 +60,8 @@ None.
 | GET/POST | `/register` | `AuthController@showRegister` / `register` | guest |
 | POST | `/logout` | `AuthController@logout` | auth |
 | GET/POST | `/forgot-password` | `AuthController@showForgotPasswordForm` / `sendResetLink` | guest |
-| GET/POST | `/reset-password/{token}` | `AuthController@showResetPasswordForm` / `resetPassword` | guest |
+| GET | `/reset-password/{token}` | `AuthController@showResetPasswordForm` | guest |
+| POST | `/reset-password` | `AuthController@resetPassword` | guest |
 | GET/PUT | `/account` | `ProfileController@edit` / `update` | auth |
 | PUT | `/account/password` | `ProfileController@updatePassword` | auth |
 | GET/POST | `/account/addresses` | `AddressController@index` / `store` | auth |
@@ -70,9 +71,10 @@ None.
 ## Setup and testing
 - Seeded accounts: `admin@shop.test` / `password`, `customer@shop.test` / `password`
 - Manual test: register a new account, log out, log in again, open `/admin` as the customer (expect 403)
+- Password reset uses Laravel's password broker and configured mailer; with the default `log` mailer, inspect `storage/logs/laravel.log` for the reset notification.
 - Automated tests: `php artisan test tests/Feature/UsersAuthTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
-| 2026-12-12 | Added password reset, profile, address book, default-address fallback, and feature tests | — | Group 3 |
+| 2026-12-12 | Completed password broker flow, profile and address views, default-address service, and feature coverage | — | Group 3 |
