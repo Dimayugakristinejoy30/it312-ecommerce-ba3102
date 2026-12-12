@@ -79,7 +79,7 @@ None.
 - Seeded accounts: `admin@shop.test` / `password`, `customer@shop.test` / `password`
 - Manual test: register a new account, log out, log in again, open `/admin` as the customer (expect 403)
 - Password reset uses Laravel's password broker and configured mailer; with the default `log` mailer, inspect `storage/logs/laravel.log` for the reset notification.
-- Automated tests: `php artisan test tests/Feature/Users/UsersAuthTest.php`
+- Automated tests: `php artisan test tests/Feature/UsersAuthTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
