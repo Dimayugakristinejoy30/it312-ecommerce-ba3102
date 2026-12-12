@@ -69,7 +69,7 @@ class AuthController extends Controller
 
     public function showForgotPasswordForm(): View
     {
-        return view('auth.forgot-password');
+        return view('users::auth.forgot-password');
     }
 
     public function sendResetLink(Request $request): RedirectResponse
@@ -83,7 +83,7 @@ class AuthController extends Controller
 
     public function showResetPasswordForm(Request $request, string $token): View
     {
-        return view('auth.reset-password', [
+        return view('users::auth.reset-password', [
             'token' => $token,
             'email' => $request->query('email'),
         ]);

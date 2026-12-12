@@ -13,7 +13,7 @@ class ProfileController extends Controller
 {
     public function edit(Request $request): View
     {
-        return view('account.edit', ['user' => $request->user()]);
+        return view('users::account.edit', ['user' => $request->user()]);
     }
 
     public function update(Request $request): RedirectResponse

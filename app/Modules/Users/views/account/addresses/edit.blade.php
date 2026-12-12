@@ -9,7 +9,7 @@
         <h1 class="mb-6 text-2xl font-bold">Edit Address</h1>
         <form method="POST" action="{{ route('addresses.update', $address) }}" class="space-y-4">
             @method('PUT')
-            @include('account.addresses._form')
+            @include('users::account.addresses._form')
             <button type="submit" class="rounded bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700">Update Address</button>
         </form>
     </section>
