@@ -43,7 +43,7 @@ Registration, login/logout, password reset, roles (customer/admin), profile, and
 `getDefaultAddress` returns the user's marked default address, or their most recently added address if none is marked. It returns `null` if the user has no addresses or does not exist.
 
 ## Events
-- Fires: none
+- Fires: Laravel's `PasswordReset` event after a successful password reset
 - Listens to: none
 
 ## Dependencies used
