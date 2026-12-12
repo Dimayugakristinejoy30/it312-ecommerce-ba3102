@@ -5,9 +5,12 @@ namespace Tests\Feature;
 use App\Contracts\UserServiceInterface;
 use App\Models\User;
 use App\Modules\Users\Models\Address;
+use App\Modules\Users\Services\UserService;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
@@ -137,6 +140,20 @@ class UsersAuthTest extends TestCase
             ->assertSee('Test Recipient');
     }
 
+    public function test_password_reset_forms_render(): void
+    {
+        $customer = User::where('email', 'customer@shop.test')->firstOrFail();
+        $token = Password::createToken($customer);
+
+        $this->get(route('password.request'))
+            ->assertOk()
+            ->assertSee('Forgot Password');
+
+        $this->get(route('password.reset', ['token' => $token, 'email' => $customer->email]))
+            ->assertOk()
+            ->assertSee('Reset Password');
+    }
+
     public function test_address_crud_sets_default_and_rejects_another_users_address(): void
     {
         $customer = User::where('email', 'customer@shop.test')->firstOrFail();
@@ -254,6 +271,15 @@ class UsersAuthTest extends TestCase
         $this->assertNull($service->getDefaultAddress(0));
     }
 
+    public function test_default_address_service_is_bound_and_returns_null_without_addresses(): void
+    {
+        $customer = User::where('email', 'customer@shop.test')->firstOrFail();
+        $service = app(UserServiceInterface::class);
+
+        $this->assertInstanceOf(UserService::class, $service);
+        $this->assertNull($service->getDefaultAddress($customer->id));
+    }
+
     public function test_default_address_service_returns_explicit_default_for_requested_user(): void
     {
         $customer = User::where('email', 'customer@shop.test')->firstOrFail();
@@ -327,6 +353,7 @@ class UsersAuthTest extends TestCase
     {
         $customer = User::where('email', 'customer@shop.test')->firstOrFail();
         $token = Password::createToken($customer);
+        Event::fake([PasswordReset::class]);
 
         $this->post(route('password.update'), [
             'token' => $token,
@@ -337,6 +364,7 @@ class UsersAuthTest extends TestCase
 
         $this->assertTrue(Hash::check('resetpassword123', $customer->fresh()->password));
         $this->assertDatabaseMissing('password_reset_tokens', ['email' => $customer->email]);
+        Event::assertDispatched(PasswordReset::class);
 
         $this->post(route('password.update'), [
             'token' => $token,
