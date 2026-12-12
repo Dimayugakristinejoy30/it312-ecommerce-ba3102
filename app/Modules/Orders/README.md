@@ -25,10 +25,10 @@ Checkout, order creation from the cart, customer order history and detail, cance
 > - [x] Listeners `MarkOrderPaid` and `MarkOrderShipped`
 
 **Your work: Must items (graded)**
-- [ ] 1. Order detail page (`/orders/{order}`): items, totals, address, payment status, tracking from `ShippingServiceInterface`; owner only
-- [ ] 2. Cancel a pending order (`POST /orders/{order}/cancel`); `updateStatus()` enforces `canTransitionTo()` and fires `OrderCancelled`
-- [ ] 3. Admin order list with a status dropdown that calls `updateStatus()` (`/admin/orders`)
-- [ ] 4. Re-check stock for every item before placing the order + feature tests (totals, empty cart, cancel, invalid transition)
+- [x] 1. Order detail page (`/orders/{order}`): items, totals, address, payment status, tracking from `ShippingServiceInterface`; owner only
+- [x] 2. Cancel a pending order (`POST /orders/{order}/cancel`); `updateStatus()` enforces `canTransitionTo()` and fires `OrderCancelled`
+- [x] 3. Admin order list with a status dropdown that calls `updateStatus()` (`/admin/orders`)
+- [x] 4. Re-check stock for every item before placing the order + feature tests (totals, empty cart, cancel, invalid transition)
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Address picker at checkout (after Users team's address book)
@@ -39,7 +39,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | --- | --- | --- | --- |
 | `createFromCart` | `int $userId, array $checkout` (address_id, voucher_code, payment_method) | `Order` | Done |
 | `find` | `int $orderId` | `?Order` with items | Done |
-| `updateStatus` | `int $orderId, string $status` | `Order` | Partial (Must 2: enforce transitions, fire `OrderCancelled`) |
+| `updateStatus` | `int $orderId, string $status` | `Order` | **Done** |
 | `hasPurchased` | `int $userId, int $productId` | `bool` | Done |
 
 ## Events
@@ -51,9 +51,10 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | --- | --- | --- |
 | Users team | `UserServiceInterface::getDefaultAddress` | Shipping address |
 | Cart team | `CartServiceInterface::getItems`, `getSubtotal`, `clear` | Build the order |
+| Catalog team | `CatalogServiceInterface::isAvailable`, `getProduct` | Revalidate stock and use current server-side product prices |
 | Vouchers (unassigned) | `VoucherServiceInterface::apply` | Discount |
 | Payments team | `PaymentServiceInterface::createPayment` | Payment record / online checkout |
-| Shipping team | `ShippingServiceInterface::getShippingFee` | Shipping fee |
+| Shipping team | `ShippingServiceInterface::getShippingFee`, `getTracking` | Shipping fee and order tracking |
 
 ## Database
 | Table | Columns | Migration file |
@@ -67,12 +68,19 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | GET | `/checkout` | `CheckoutController@show` | auth |
 | POST | `/checkout` | `CheckoutController@store` | auth |
 | GET | `/orders` | `OrderController@index` | auth |
+| GET | `/orders/{order}` | `OrderController@show` | auth (owner only) |
+| POST | `/orders/{order}/cancel` | `OrderController@cancel` | auth (owner only) |
+| GET | `/admin/orders` | `AdminOrderController@index` | auth, admin |
+| PATCH | `/admin/orders/{order}/status` | `AdminOrderController@updateStatus` | auth, admin |
 
 ## Setup and testing
 - Manual test: add items to the cart, check out with COD, see the order in `/orders` and the stock go down on the product page
 - Automated tests:
+  - `php artisan test tests/Feature/Orders/OrdersMustItemsTest.php` — passed (8 tests, 59 assertions)
+  - `php artisan test tests/Feature/StarterFlowTest.php` — passed (3 tests, 22 assertions)
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-12 | Completed order details, cancellation, admin status updates, stock revalidation, and feature tests | — | Group 2 |

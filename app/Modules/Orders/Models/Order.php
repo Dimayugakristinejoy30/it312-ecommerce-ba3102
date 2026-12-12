@@ -3,6 +3,8 @@
 namespace App\Modules\Orders\Models;
 
 use App\Models\User;
+use App\Modules\Payments\Models\Payment;
+use App\Modules\Users\Models\Address;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,9 +13,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Order extends Model
 {
     public const PENDING = 'pending';
+
     public const PAID = 'paid';
+
     public const SHIPPED = 'shipped';
+
     public const COMPLETED = 'completed';
+
     public const CANCELLED = 'cancelled';
 
     public const STATUSES = [self::PENDING, self::PAID, self::SHIPPED, self::COMPLETED, self::CANCELLED];
@@ -52,6 +58,16 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function address(): BelongsTo
+    {
+        return $this->belongsTo(Address::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
     }
 
     /** Order number shown to customers, e.g. ORD-000012 */
