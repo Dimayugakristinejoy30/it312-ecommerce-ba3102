@@ -1,7 +1,7 @@
 <?php
 
-use App\Modules\Users\Http\Controllers\AuthController;
 use App\Modules\Users\Http\Controllers\AddressController;
+use App\Modules\Users\Http\Controllers\AuthController;
 use App\Modules\Users\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 

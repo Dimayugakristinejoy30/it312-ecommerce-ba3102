@@ -18,6 +18,7 @@ class UserService implements UserServiceInterface
     {
         return Auth::user();
     }
+
     public function getDefaultAddress(int $userId): ?Address
     {
         $user = $this->find($userId);

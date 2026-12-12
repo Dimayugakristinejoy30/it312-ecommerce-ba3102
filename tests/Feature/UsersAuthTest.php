@@ -5,12 +5,12 @@ namespace Tests\Feature;
 use App\Contracts\UserServiceInterface;
 use App\Models\User;
 use App\Modules\Users\Models\Address;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Tests\TestCase;
 
 class UsersAuthTest extends TestCase

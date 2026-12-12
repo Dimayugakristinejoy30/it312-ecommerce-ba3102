@@ -5,7 +5,7 @@
 @section('content')
 <div class="mx-auto max-w-lg rounded-lg border bg-white p-6 shadow-sm">
     <h1 class="text-2xl font-bold">Forgot Password</h1>
-    <p class="mt-2 text-sm text-gray-600">Enter your email and, if an account exists, we’ll send a password reset link.</p>
+    <p class="mt-2 text-sm text-gray-600">Enter your email and, if an account exists, we'll send a password reset link.</p>
 
     @if (session('status'))
         <div role="status" class="mt-4 rounded bg-green-100 px-4 py-3 text-green-800">{{ session('status') }}</div>
