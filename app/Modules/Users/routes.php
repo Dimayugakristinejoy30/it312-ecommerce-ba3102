@@ -19,11 +19,11 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 // Address Book routes
 Route::middleware('auth')->group(function () {
-    Route::resource('/account/addresses', AddressController::class)
-        ->except(['show']);
-
-    Route::patch(
-        '/account/addresses/{address}/default',
-        [AddressController::class, 'setDefault']
-    )->name('addresses.default');
+    Route::get('/account/addresses', [AddressController::class, 'index'])->name('addresses.index');
+    Route::get('/account/addresses/create', [AddressController::class, 'create'])->name('addresses.create');
+    Route::post('/account/addresses', [AddressController::class, 'store'])->name('addresses.store');
+    Route::get('/account/addresses/{address}/edit', [AddressController::class, 'edit'])->name('addresses.edit');
+    Route::put('/account/addresses/{address}', [AddressController::class, 'update'])->name('addresses.update');
+    Route::delete('/account/addresses/{address}', [AddressController::class, 'destroy'])->name('addresses.destroy');
+    Route::patch('/account/addresses/{address}/default', [AddressController::class, 'setDefault'])->name('addresses.default');
 });

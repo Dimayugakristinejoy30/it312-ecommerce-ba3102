@@ -21,9 +21,15 @@ class UserService implements UserServiceInterface
 
     public function getDefaultAddress(int $userId): ?Address
     {
-        // TODO (Users team): return the address marked is_default.
-        // If none is marked, return the most recently added address.
-        // Until this is done, checkout runs without an address and Shipping team charges the default rate.
-        return null;
+        $user = $this->find($userId);
+        if (! $user) {
+            return null;
+        }
+
+        $default = $user->addresses()
+            ->where('is_default', true)
+            ->first();
+
+        return $default ?: $user->addresses()->latest('id')->first();
     }
 }
