@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Users\Http\Controllers\AuthController;
+use App\Modules\Users\Http\Controllers\AddressController;
 use Illuminate\Support\Facades\Route;
 
 // Users team - Users & Auth
@@ -12,10 +13,17 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-// TODO (Users team): profile and address routes, e.g.
-// Route::middleware('auth')->group(function () {
-//     Route::get('/account', ...)->name('account.edit');
-//     Route::resource('/account/addresses', AddressController::class);
-// });
+// Address Book routes
+Route::middleware('auth')->group(function () {
+    Route::resource('/account/addresses', AddressController::class)
+        ->except(['show']);
+
+    Route::patch(
+        '/account/addresses/{address}/default',
+        [AddressController::class, 'setDefault']
+    )->name('addresses.default');
+});
